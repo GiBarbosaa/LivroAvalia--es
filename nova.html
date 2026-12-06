@@ -21,9 +21,33 @@
 
     <main>
       <h2>Nova avaliação</h2>
-      <p>O formulário será adicionado nos próximos commits.</p>
+
+      <form id="form-avaliacao" class="card">
+        <label for="titulo">Título do livro</label>
+        <input type="text" id="titulo" required />
+
+        <label for="autor">Autor</label>
+        <input type="text" id="autor" />
+
+        <label for="nota">Nota</label>
+        <select id="nota" required>
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+
+        <label for="comentario">Comentário</label>
+        <textarea id="comentario" rows="4"></textarea>
+
+        <button type="submit">Salvar avaliação</button>
+      </form>
     </main>
 
     <footer>Livrinhos</footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/nova.js"></script>
   </body>
 </html>

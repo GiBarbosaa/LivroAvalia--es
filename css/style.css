@@ -75,3 +75,39 @@ footer {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #f4b6c9;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+button {
+  background: #e75480;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  background: #c93d6b;
+}
+
+[hidden] {
+  display: none !important;
+}
