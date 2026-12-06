@@ -1,4 +1,4 @@
-const CACHE = "livrinhos-v2";
+const CACHE = "livrinhos-v3";
 
 const ARQUIVOS = [
   "./",
@@ -13,6 +13,7 @@ const ARQUIVOS = [
   "js/camera.js",
   "js/lista.js",
   "js/app.js",
+  "js/notificacoes.js",
   "icons/icon-192.png",
   "icons/icon-512.png",
 ];
