@@ -23,6 +23,15 @@
       <h2>Nova avaliação</h2>
 
       <form id="form-avaliacao" class="card">
+        <label>Foto da capa</label>
+        <div class="camera">
+          <video id="video" autoplay playsinline hidden></video>
+          <canvas id="canvas" hidden></canvas>
+          <img id="preview" alt="Capa do livro" hidden />
+          <button type="button" id="btn-abrir-camera">📷 Abrir câmera</button>
+          <button type="button" id="btn-tirar-foto" hidden>Tirar foto</button>
+        </div>
+
         <label for="titulo">Título do livro</label>
         <input type="text" id="titulo" required />
 
@@ -48,6 +57,7 @@
     <footer>Livrinhos</footer>
 
     <script src="js/storage.js"></script>
+    <script src="js/camera.js"></script>
     <script src="js/nova.js"></script>
   </body>
 </html>

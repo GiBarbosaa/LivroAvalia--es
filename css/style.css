@@ -111,3 +111,11 @@ button:hover {
 [hidden] {
   display: none !important;
 }
+.camera video,
+.camera img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
