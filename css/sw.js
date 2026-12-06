@@ -1,4 +1,4 @@
-const CACHE = "livrinhos-v3";
+const CACHE = "livrinhos-v4";
 
 const ARQUIVOS = [
   "./",

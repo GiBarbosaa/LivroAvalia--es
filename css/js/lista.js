@@ -67,6 +67,9 @@ function mostrar() {
     const btnFav = document.createElement("button");
     btnFav.textContent = a.favorito ? "⭐ Favorito" : "☆ Favoritar";
     btnFav.addEventListener("click", function () {
+      if (!a.favorito) {
+        notificar("Novo favorito", a.titulo + " foi salvo nos favoritos");
+      }
       alternarFavorito(a.id);
       mostrar();
     });

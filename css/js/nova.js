@@ -15,5 +15,10 @@ form.addEventListener("submit", function (e) {
   };
 
   adicionarAvaliacao(avaliacao);
-  window.location.href = "index.html";
+
+  notificar("Avaliação salva", "Você avaliou " + avaliacao.titulo).then(
+    function () {
+      window.location.href = "index.html";
+    },
+  );
 });
