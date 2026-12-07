@@ -56,6 +56,9 @@ function favoritar(id) {
   buscar("avaliacoes", id)
     .then(a => {
       a.favorito = !a.favorito;
+      if (a.favorito) {
+        notificar("Novo favorito", a.titulo + " foi salvo nos favoritos", "favorito-" + Date.now());
+      }
       return salvar("avaliacoes", a);
     })
     .then(mostrar);

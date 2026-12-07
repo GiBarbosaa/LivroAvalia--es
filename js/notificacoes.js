@@ -7,14 +7,14 @@ function pedirPermissao() {
   return Notification.requestPermission();
 }
 
-function notificar(titulo, corpo) {
+function notificar(titulo, corpo, tag = "sincronizacao") {
   if (!("Notification" in window)) return;
   if (Notification.permission !== "granted") return;
   navigator.serviceWorker.ready.then(reg =>
     reg.showNotification(titulo, {
       body: corpo,
       icon: "./icons/icon-192.png",
-      tag: "sincronizacao"
+      tag: tag
     })
   );
 }
