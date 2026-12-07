@@ -1,4 +1,4 @@
-const CACHE_NAME = "livrinhos-v6";
+const CACHE_NAME = "livrinhos-v7";
 
 const SHELL = [
   "./",
@@ -7,7 +7,7 @@ const SHELL = [
   "./favoritos.html",
   "./sobre.html",
   "./offline.html",
-  "./manifest.json",
+  "./manifest.webmanifest",
   "./css/style.css",
   "./js/db.js",
   "./js/nova.js",
