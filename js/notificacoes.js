@@ -1,33 +1,28 @@
+function aviso(texto) {
+  document.querySelector("#aviso").textContent = texto;
+}
+
 function pedirPermissao() {
-  if (!("Notification" in window)) {
-    alert("Seu navegador não suporta notificações.");
-    return Promise.resolve("denied");
-  }
+  if (!("Notification" in window)) return Promise.resolve("indisponível");
   return Notification.requestPermission();
 }
 
 function notificar(titulo, corpo) {
-  if (!("Notification" in window) || Notification.permission !== "granted") {
-    return Promise.resolve();
-  }
-  return navigator.serviceWorker.ready.then(function (registro) {
-    return registro.showNotification(titulo, {
+  if (!("Notification" in window)) return;
+  if (Notification.permission !== "granted") return;
+  navigator.serviceWorker.ready.then(reg =>
+    reg.showNotification(titulo, {
       body: corpo,
-      icon: "icons/icon-192.png",
-    });
-  });
+      icon: "./icons/icon-192.png",
+      tag: "livrinhos"
+    })
+  );
 }
 
-const btnNotificacoes = document.getElementById("btn-notificacoes");
+const btnNotificar = document.querySelector("#btn-notificacoes");
 
-if (btnNotificacoes) {
-  btnNotificacoes.addEventListener("click", function () {
-    pedirPermissao().then(function (permissao) {
-      if (permissao === "granted") {
-        notificar("Livrinhos", "Notificações ativadas!");
-      } else {
-        alert("Permissão para notificações não concedida.");
-      }
-    });
+if (btnNotificar) {
+  btnNotificar.addEventListener("click", () => {
+    pedirPermissao().then(estado => aviso("Notificações: " + estado));
   });
 }
