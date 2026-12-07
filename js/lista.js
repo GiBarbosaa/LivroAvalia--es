@@ -28,7 +28,13 @@ function itemHTML(a) {
 function mostrar() {
   const main = document.querySelector("#lista");
 
-  return listar().then(lista => {
+  if (!somenteFavoritos && !navigator.onLine) {
+    main.innerHTML = `<p>Sem conexão. Offline você pode ver só os favoritos.</p>
+      <p><a href="favoritos.html">Ver favoritos</a></p>`;
+    return Promise.resolve();
+  }
+
+  return listar("avaliacoes").then(lista => {
     if (somenteFavoritos) {
       lista = lista.filter(a => a.favorito);
     }
@@ -47,19 +53,19 @@ function mostrar() {
 }
 
 function favoritar(id) {
-  buscar(id)
+  buscar("avaliacoes", id)
     .then(a => {
-      if (!a.favorito) {
-        notificar("Novo favorito", a.titulo + " foi salvo nos favoritos");
-      }
       a.favorito = !a.favorito;
-      return atualizar(a);
+      return salvar("avaliacoes", a);
     })
     .then(mostrar);
 }
 
 function remover(id) {
-  excluir(id).then(mostrar);
+  excluir("avaliacoes", id).then(mostrar);
 }
 
+window.addEventListener("offline", () => mostrar());
+
 mostrar();
+sincronizar();

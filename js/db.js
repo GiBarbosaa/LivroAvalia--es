@@ -6,38 +6,36 @@ function promessa(pedido) {
 }
 
 function abrirBanco() {
-  const pedido = indexedDB.open("livrinhos-db", 1);
-  pedido.onupgradeneeded = () => {
-    pedido.result.createObjectStore("avaliacoes", {
-      keyPath: "id",
-      autoIncrement: true
-    });
+  const pedido = indexedDB.open("livrinhos-db", 2);
+  pedido.onupgradeneeded = evento => {
+    const db = pedido.result;
+    if (evento.oldVersion < 1) {
+      db.createObjectStore("avaliacoes", { keyPath: "id", autoIncrement: true });
+    }
+    if (evento.oldVersion < 2) {
+      db.createObjectStore("fila", { keyPath: "id", autoIncrement: true });
+    }
   };
   return promessa(pedido);
 }
 
-function store(modo) {
+function store(nome, modo) {
   return abrirBanco().then(db =>
-    db.transaction("avaliacoes", modo).objectStore("avaliacoes")
-  );
+    db.transaction(nome, modo).objectStore(nome));
 }
 
-function adicionar(avaliacao) {
-  return store("readwrite").then(s => promessa(s.add(avaliacao)));
+function listar(nome) {
+  return store(nome, "readonly").then(s => promessa(s.getAll()));
 }
 
-function listar() {
-  return store("readonly").then(s => promessa(s.getAll()));
+function buscar(nome, id) {
+  return store(nome, "readonly").then(s => promessa(s.get(id)));
 }
 
-function buscar(id) {
-  return store("readonly").then(s => promessa(s.get(id)));
+function salvar(nome, objeto) {
+  return store(nome, "readwrite").then(s => promessa(s.put(objeto)));
 }
 
-function atualizar(avaliacao) {
-  return store("readwrite").then(s => promessa(s.put(avaliacao)));
-}
-
-function excluir(id) {
-  return store("readwrite").then(s => promessa(s.delete(id)));
+function excluir(nome, id) {
+  return store(nome, "readwrite").then(s => promessa(s.delete(id)));
 }

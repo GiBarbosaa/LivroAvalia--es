@@ -14,7 +14,7 @@ function notificar(titulo, corpo) {
     reg.showNotification(titulo, {
       body: corpo,
       icon: "./icons/icon-192.png",
-      tag: "livrinhos"
+      tag: "sincronizacao"
     })
   );
 }
