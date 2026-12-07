@@ -1,27 +1,30 @@
-const video = document.getElementById("video");
-const canvas = document.getElementById("canvas");
-const preview = document.getElementById("preview");
-const btnAbrir = document.getElementById("btn-abrir-camera");
-const btnTirar = document.getElementById("btn-tirar-foto");
+const video = document.querySelector("#video");
+const canvas = document.querySelector("#canvas");
+const preview = document.querySelector("#preview");
+const btnAbrir = document.querySelector("#btn-abrir-camera");
+const btnTirar = document.querySelector("#btn-tirar-foto");
 
 let stream = null;
-window.fotoAtual = "";
+let fotoAtual = null;
 
-btnAbrir.addEventListener("click", async function () {
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "environment" },
-    });
-    video.srcObject = stream;
-    video.hidden = false;
-    btnTirar.hidden = false;
-    preview.hidden = true;
-  } catch (erro) {
-    alert("Não foi possível acessar a câmera.");
+btnAbrir.addEventListener("click", () => {
+  if (!navigator.mediaDevices) {
+    aviso("Câmera indisponível neste navegador");
+    return;
   }
+
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+    .then(midia => {
+      stream = midia;
+      video.srcObject = stream;
+      video.hidden = false;
+      btnTirar.hidden = false;
+      preview.hidden = true;
+    })
+    .catch(() => aviso("Não foi possível acessar a câmera"));
 });
 
-btnTirar.addEventListener("click", function () {
+btnTirar.addEventListener("click", () => {
   const largura = 300;
   const altura = (video.videoHeight * largura) / video.videoWidth;
 
@@ -29,13 +32,11 @@ btnTirar.addEventListener("click", function () {
   canvas.height = altura;
   canvas.getContext("2d").drawImage(video, 0, 0, largura, altura);
 
-  window.fotoAtual = canvas.toDataURL("image/jpeg", 0.7);
-  preview.src = window.fotoAtual;
+  fotoAtual = canvas.toDataURL("image/jpeg", 0.7);
+  preview.src = fotoAtual;
   preview.hidden = false;
 
-  stream.getTracks().forEach(function (track) {
-    track.stop();
-  });
+  stream.getTracks().forEach(track => track.stop());
   video.hidden = true;
   btnTirar.hidden = true;
 });
